@@ -89,15 +89,21 @@ class MyApp extends StatefulWidget {
 
 class _MyAppState extends State<MyApp> {
   StreamSubscription<AuthState>? _authSubscription;
+  bool _hadSession = false;
 
   @override
   void initState() {
     super.initState();
     _authSubscription = Supabase.instance.client.auth.onAuthStateChange.listen((data) {
-      // Only react to an explicit sign-out. The boot-time initialSession
-      // event can carry a null session (e.g. superadmin demo login, which
-      // is flag-based) and must not reset a deep-linked route to the hub.
-      if (data.event == AuthChangeEvent.signedOut) {
+      if (data.session != null) _hadSession = true;
+      // Only react to a sign-out that follows an established session in
+      // this run. Boot-time events (initialSession with no session, or a
+      // signedOut from discarding an expired stored session) must not
+      // navigate: they race the splash screen's own navigation and reset
+      // deep-linked routes. AuthGuard already shows the right screen
+      // (hub for demo login, auth screen otherwise) in those cases.
+      if (data.event == AuthChangeEvent.signedOut && _hadSession) {
+        _hadSession = false;
         navigatorKey.currentState
             ?.pushNamedAndRemoveUntil('/tools', (route) => false);
       }

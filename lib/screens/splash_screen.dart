@@ -32,8 +32,11 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
       if (mounted) {
         // Restore the deep-linked screen captured at startup (e.g. after a
         // browser refresh on /#/image-generator) instead of always
-        // landing on the tools hub.
-        Navigator.pushReplacementNamed(context, _initialRoute);
+        // landing on the tools hub. Never push '/' by name: with `home`
+        // set, WidgetsApp resolves '/' to the home widget itself (this
+        // splash), which would loop splash -> splash forever.
+        final target = _initialRoute == '/' ? '/tools' : _initialRoute;
+        Navigator.pushReplacementNamed(context, target);
       }
     });
   }
