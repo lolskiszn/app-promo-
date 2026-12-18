@@ -3,7 +3,7 @@ import 'package:http/http.dart' as http;
 
 void main() async {
   final url = Uri.parse('https://fal.run/fal-ai/instantid/standard');
-  final falKey = '2a647d8e-4767-4e9b-b47b-7524fcc387eb:724ada3684a44ab9e123c2be138de772';
+  final falKey = 'fal_sk_2fc8295beaea4995acb635c56557c3d0:739f16697e53c0eef363034885c6b41c';
   
   final referenceUrl = 'https://upload.wikimedia.org/wikipedia/commons/a/a9/Example.jpg';
   

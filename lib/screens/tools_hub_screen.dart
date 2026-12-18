@@ -2,13 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../widgets/custom_bottom_nav_bar.dart';
 import '../widgets/redesign_icons.dart';
-import 'ai_image_generator_screen.dart';
-import 'headshots_screen.dart';
-import 'summarizer_screen.dart';
-import 'detector_screen.dart';
-import 'study_assistant_screen.dart';
-import 'code_assistant_screen.dart';
-import 'flashcard_assistant_screen.dart';
 
 class ToolsHubScreen extends StatefulWidget {
   const ToolsHubScreen({super.key});
@@ -46,7 +39,7 @@ class _ToolsHubScreenState extends State<ToolsHubScreen> {
         'badge': 'NEW',
         'gradient': const [Color(0xFFBA68C8), Color(0xFF7B1FA2)],
         'iconWidget': RedesignIcons.toolImage(size: 22, color: Colors.white),
-        'screenBuilder': (BuildContext context) => const AiImageGeneratorScreen(),
+        'route': '/image-generator',
       },
       {
         'id': 'headshots',
@@ -57,7 +50,7 @@ class _ToolsHubScreenState extends State<ToolsHubScreen> {
         'badge': 'STUDIO',
         'gradient': const [Color(0xFF42A5F5), Color(0xFF1976D2)],
         'iconWidget': RedesignIcons.toolHeadshots(size: 22, color: Colors.white),
-        'screenBuilder': (BuildContext context) => const HeadshotsScreen(),
+        'route': '/headshots',
       },
       {
         'id': 'summarizer',
@@ -68,7 +61,7 @@ class _ToolsHubScreenState extends State<ToolsHubScreen> {
         'badge': 'PRO',
         'gradient': const [Color(0xFFFFA726), Color(0xFFF57C00)],
         'iconWidget': RedesignIcons.toolSummarizer(size: 22, color: Colors.white),
-        'screenBuilder': (BuildContext context) => const SummarizerScreen(),
+        'route': '/summarizer',
       },
       {
         'id': 'detector',
@@ -79,7 +72,7 @@ class _ToolsHubScreenState extends State<ToolsHubScreen> {
         'badge': 'VERIFY',
         'gradient': const [Color(0xFFEF5350), Color(0xFFC62828)],
         'iconWidget': RedesignIcons.toolDetector(size: 22, color: Colors.white),
-        'screenBuilder': (BuildContext context) => const DetectorScreen(),
+        'route': '/detector',
       },
       {
         'id': 'study',
@@ -90,7 +83,7 @@ class _ToolsHubScreenState extends State<ToolsHubScreen> {
         'badge': 'TUTOR',
         'gradient': const [Color(0xFF66BB6A), Color(0xFF2E7D32)],
         'iconWidget': RedesignIcons.toolStudy(size: 22, color: Colors.white),
-        'screenBuilder': (BuildContext context) => const StudyAssistantScreen(),
+        'route': '/study',
       },
       {
         'id': 'code',
@@ -101,7 +94,7 @@ class _ToolsHubScreenState extends State<ToolsHubScreen> {
         'badge': 'DEV',
         'gradient': const [Color(0xFF26C6DA), Color(0xFF0097A7)],
         'iconWidget': RedesignIcons.toolCode(size: 22, color: Colors.white),
-        'screenBuilder': (BuildContext context) => const CodeAssistantScreen(),
+        'route': '/code',
       },
       {
         'id': 'flashcards',
@@ -112,7 +105,7 @@ class _ToolsHubScreenState extends State<ToolsHubScreen> {
         'badge': 'RECALL',
         'gradient': const [Color(0xFFFFCA28), Color(0xFFFFA000)],
         'iconWidget': RedesignIcons.toolFlashcards(size: 22, color: Colors.white),
-        'screenBuilder': (BuildContext context) => const FlashcardAssistantScreen(),
+        'route': '/flashcards',
       },
     ];
   }
@@ -509,13 +502,10 @@ class _ToolsHubScreenState extends State<ToolsHubScreen> {
                                       badge: tool['badge'] as String,
                                       isNew: tool['isNew'] as bool,
                                       gradientColors: tool['gradient'] as List<Color>,
-                                      onTap: () {
-                                        final builder = tool['screenBuilder'] as Widget Function(BuildContext);
-                                        Navigator.push(
-                                          context,
-                                          MaterialPageRoute(builder: builder),
-                                        );
-                                      },
+                                      onTap: () => Navigator.pushNamed(
+                                        context,
+                                        tool['route'] as String,
+                                      ),
                                     );
                                   },
                                 ),

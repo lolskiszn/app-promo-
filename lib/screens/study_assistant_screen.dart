@@ -11,7 +11,6 @@ import '../services/chat_history_service.dart';
 import '../widgets/upgrade_prompt_dialog.dart';
 import '../widgets/chat_history_drawer.dart';
 import '../widgets/formatted_message_view.dart';
-import 'tools_hub_screen.dart';
 
 class StudyAssistantScreen extends StatefulWidget {
   const StudyAssistantScreen({super.key});
@@ -337,10 +336,7 @@ class _StudyAssistantScreenState extends State<StudyAssistantScreen> {
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.white),
           onPressed: () {
-            Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(builder: (context) => const ToolsHubScreen()),
-            );
+            Navigator.pushReplacementNamed(context, '/tools');
           },
         ),
         actions: [

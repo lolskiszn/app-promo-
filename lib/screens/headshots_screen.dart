@@ -11,7 +11,6 @@ import '../widgets/upgrade_prompt_dialog.dart';
 import '../services/chat_history_service.dart';
 import '../widgets/chat_history_drawer.dart';
 import '../widgets/redesign_icons.dart';
-import 'tools_hub_screen.dart';
 
 class HeadshotsScreen extends StatefulWidget {
   const HeadshotsScreen({super.key});
@@ -773,10 +772,7 @@ class _HeadshotsScreenState extends State<HeadshotsScreen> {
         children: [
           _BounceButton(
             onTap: () {
-              Navigator.pushReplacement(
-                context,
-                MaterialPageRoute(builder: (context) => const ToolsHubScreen()),
-              );
+              Navigator.pushReplacementNamed(context, '/tools');
             },
             child: Container(
               width: 44,

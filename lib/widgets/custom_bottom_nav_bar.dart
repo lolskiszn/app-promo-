@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../screens/tools_hub_screen.dart';
-import '../screens/main_chat_assistant_screen.dart';
-import '../screens/settings_screen.dart';
 import 'redesign_icons.dart';
 
 class CustomBottomNavBar extends StatelessWidget {
@@ -16,30 +13,10 @@ class CustomBottomNavBar extends StatelessWidget {
   void _onItemTapped(BuildContext context, int index) {
     if (index == currentIndex) return;
 
-    Widget nextScreen;
-    switch (index) {
-      case 0:
-        nextScreen = const ToolsHubScreen();
-        break;
-      case 1:
-        nextScreen = const MainChatAssistantScreen();
-        break;
-      case 2:
-        nextScreen = const SettingsScreen();
-        break;
-      default:
-        return;
-    }
+    const routes = ['/tools', '/chat', '/profile'];
+    if (index < 0 || index >= routes.length) return;
 
-    Navigator.pushReplacement(
-      context,
-      PageRouteBuilder(
-        pageBuilder: (context, animation, secondaryAnimation) => nextScreen,
-        transitionsBuilder: (context, animation, secondaryAnimation, child) {
-          return FadeTransition(opacity: animation, child: child);
-        },
-      ),
-    );
+    Navigator.pushReplacementNamed(context, routes[index]);
   }
 
   @override

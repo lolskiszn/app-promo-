@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:universal_html/html.dart' as html;
 import 'package:google_fonts/google_fonts.dart';
-import '../widgets/auth_guard.dart';
 import '../widgets/redesign_icons.dart';
-import 'tools_hub_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -13,10 +12,15 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderStateMixin {
   late AnimationController _controller;
+  late final String _initialRoute;
 
   @override
   void initState() {
     super.initState();
+    // Capture the deep-link hash at startup (e.g. '#/image-generator' after
+    // a refresh) before any navigation can change the URL.
+    final hash = html.window.location.hash;
+    _initialRoute = hash.startsWith('#/') ? hash.substring(1) : '/';
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 2400),
@@ -26,17 +30,10 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
 
     _controller.forward().then((_) {
       if (mounted) {
-        Navigator.pushReplacement(
-          context,
-          PageRouteBuilder(
-            pageBuilder: (context, animation, secondaryAnimation) => const AuthGuard(
-              child: ToolsHubScreen(),
-            ),
-            transitionsBuilder: (context, animation, secondaryAnimation, child) {
-              return FadeTransition(opacity: animation, child: child);
-            },
-          ),
-        );
+        // Restore the deep-linked screen captured at startup (e.g. after a
+        // browser refresh on /#/image-generator) instead of always
+        // landing on the tools hub.
+        Navigator.pushReplacementNamed(context, _initialRoute);
       }
     });
   }

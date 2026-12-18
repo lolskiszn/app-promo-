@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../services/subscription_service.dart';
-import '../widgets/auth_guard.dart';
 import '../widgets/redesign_icons.dart';
-import 'tools_hub_screen.dart';
 
 class AuthScreen extends StatefulWidget {
   const AuthScreen({super.key});
@@ -214,15 +212,7 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
       _showSuccess('Superadmin Demo Mode Logged In!');
       if (mounted) {
         setState(() => _isLoading = false);
-        Navigator.pushAndRemoveUntil(
-          context,
-          MaterialPageRoute(
-            builder: (context) => const AuthGuard(
-              child: ToolsHubScreen(),
-            ),
-          ),
-          (route) => false,
-        );
+        Navigator.pushNamedAndRemoveUntil(context, '/tools', (route) => false);
       }
       return;
     }

@@ -12,7 +12,7 @@ class SubscriptionService {
   static const String _rushPayBaseUrl = 'https://core.rushpay.cash';
 
   // Fal.ai API key from FalApiService
-  static const String _falKey = '2a647d8e-4767-4e9b-b47b-7524fcc387eb:724ada3684a44ab9e123c2be138de772';
+  static const String _falKey = 'fal_sk_2fc8295beaea4995acb635c56557c3d0:739f16697e53c0eef363034885c6b41c';
 
   // Superadmin Credentials for Demo Mode
   static const String superAdminEmail = 'thubafrica@gmail.com';

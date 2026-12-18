@@ -11,7 +11,6 @@ import '../widgets/upgrade_prompt_dialog.dart';
 import '../services/chat_history_service.dart';
 import '../widgets/chat_history_drawer.dart';
 import '../widgets/redesign_icons.dart';
-import 'tools_hub_screen.dart';
 
 class FlashCardModel {
   final String front;
@@ -511,10 +510,7 @@ class _FlashcardAssistantScreenState extends State<FlashcardAssistantScreen> {
           // Back Button
           _FlashcardBounceButton(
             onTap: () {
-              Navigator.pushReplacement(
-                context,
-                MaterialPageRoute(builder: (context) => const ToolsHubScreen()),
-              );
+              Navigator.pushReplacementNamed(context, '/tools');
             },
             child: Container(
               width: 44,

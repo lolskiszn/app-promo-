@@ -5,6 +5,67 @@ import 'screens/splash_screen.dart';
 import 'constants/colors.dart';
 import 'widgets/auth_guard.dart';
 import 'screens/tools_hub_screen.dart';
+import 'screens/main_chat_assistant_screen.dart';
+import 'screens/settings_screen.dart';
+import 'screens/pricing_screen.dart';
+import 'screens/ai_image_generator_screen.dart';
+import 'screens/headshots_screen.dart';
+import 'screens/summarizer_screen.dart';
+import 'screens/detector_screen.dart';
+import 'screens/study_assistant_screen.dart';
+import 'screens/code_assistant_screen.dart';
+import 'screens/flashcard_assistant_screen.dart';
+
+/// Maps URL route names (synced to the browser URL on web, so a refresh
+/// restores the current screen) to top-level screens, gated by [AuthGuard].
+Route<dynamic> _onGenerateRoute(RouteSettings settings) {
+  final Widget child;
+  switch (settings.name) {
+    case '/chat':
+      child = const MainChatAssistantScreen();
+      break;
+    case '/profile':
+      child = const SettingsScreen();
+      break;
+    case '/pricing':
+      child = const PricingScreen();
+      break;
+    case '/image-generator':
+      child = const AiImageGeneratorScreen();
+      break;
+    case '/headshots':
+      child = const HeadshotsScreen();
+      break;
+    case '/summarizer':
+      child = const SummarizerScreen();
+      break;
+    case '/detector':
+      child = const DetectorScreen();
+      break;
+    case '/study':
+      child = const StudyAssistantScreen();
+      break;
+    case '/code':
+      child = const CodeAssistantScreen();
+      break;
+    case '/flashcards':
+      child = const FlashcardAssistantScreen();
+      break;
+    case '/tools':
+    default:
+      child = const ToolsHubScreen();
+      break;
+  }
+  return PageRouteBuilder(
+    settings: settings,
+    transitionDuration: const Duration(milliseconds: 250),
+    pageBuilder: (context, animation, secondaryAnimation) =>
+        AuthGuard(child: child),
+    transitionsBuilder: (context, animation, secondaryAnimation, child) {
+      return FadeTransition(opacity: animation, child: child);
+    },
+  );
+}
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
@@ -33,15 +94,12 @@ class _MyAppState extends State<MyApp> {
   void initState() {
     super.initState();
     _authSubscription = Supabase.instance.client.auth.onAuthStateChange.listen((data) {
-      if (data.event == AuthChangeEvent.signedOut || data.session == null) {
-        navigatorKey.currentState?.pushAndRemoveUntil(
-          MaterialPageRoute(
-            builder: (context) => const AuthGuard(
-              child: ToolsHubScreen(),
-            ),
-          ),
-          (route) => false,
-        );
+      // Only react to an explicit sign-out. The boot-time initialSession
+      // event can carry a null session (e.g. superadmin demo login, which
+      // is flag-based) and must not reset a deep-linked route to the hub.
+      if (data.event == AuthChangeEvent.signedOut) {
+        navigatorKey.currentState
+            ?.pushNamedAndRemoveUntil('/tools', (route) => false);
       }
     });
   }
@@ -78,6 +136,7 @@ class _MyAppState extends State<MyApp> {
         ),
       ),
       themeMode: ThemeMode.dark, // Defaulting to dark based on screenshots
+      onGenerateRoute: _onGenerateRoute,
       home: const SplashScreen(),
     );
   }

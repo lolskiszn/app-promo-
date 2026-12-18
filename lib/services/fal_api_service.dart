@@ -4,11 +4,21 @@ import 'package:http/http.dart' as http;
 
 class FalApiService {
   // Use the full FAL_KEY securely provided by the user
-  static const String _falKey = '2a647d8e-4767-4e9b-b47b-7524fcc387eb:724ada3684a44ab9e123c2be138de772';
+  static const String _falKey = 'fal_sk_2fc8295beaea4995acb635c56557c3d0:739f16697e53c0eef363034885c6b41c';
   
   // The specific fal.ai API endpoints for image generation
   static const String _instantIdUrl = 'https://fal.run/fal-ai/nano-banana-pro/edit';
   static const String _fluxSchnellUrl = 'https://fal.run/fal-ai/nano-banana-2';
+
+  /// Human-readable reason for the most recent generation failure, used to
+  /// surface the real provider error in the UI instead of a generic toast.
+  String? lastError;
+
+  String _describeError(int statusCode, String body) {
+    final detail = body.replaceAll(RegExp(r'\s+'), ' ').trim();
+    final truncated = detail.length > 160 ? '${detail.substring(0, 160)}...' : detail;
+    return 'Image service error ($statusCode): $truncated';
+  }
 
   /// Generate a bespoke AI headshot instantaneously using a single reference photo
   Future<String?> generateFromReferenceImage({
@@ -18,6 +28,8 @@ class FalApiService {
   }) async {
     final modelPath = isFree ? 'fal-ai/flux-2/klein/4b/edit/lora' : 'fal-ai/nano-banana-pro/edit';
     final url = Uri.parse('https://fal.run/$modelPath');
+
+    lastError = null;
     
     try {
       print('Sending reference image request to: $url');
@@ -55,14 +67,17 @@ class FalApiService {
            return generatedImageUrl;
         } else {
            print('Error: API returned 200 but could not parse the URL. Raw: $result');
+           lastError = 'Image service returned an unexpected response.';
            return null;
         }
       } else {
         print('Error from Fal.ai: ${response.statusCode} - ${response.body}');
+        lastError = _describeError(response.statusCode, response.body);
         return null;
       }
     } catch (e) {
       print('Exception calling Fal.ai: $e');
+      lastError = 'Image service connection error: $e';
       return null;
     }
   }
@@ -75,6 +90,8 @@ class FalApiService {
   }) async {
     final modelPath = isFree ? 'fal-ai/flux-2/klein/4b/edit/lora' : 'fal-ai/nano-banana-pro/edit';
     final url = Uri.parse('https://fal.run/$modelPath');
+
+    lastError = null;
     
     try {
       print('Sending reference image request to: $url');
@@ -112,14 +129,17 @@ class FalApiService {
            return generatedImageUrl;
         } else {
            print('Error: API returned 200 but could not parse the URL. Raw: $result');
+           lastError = 'Image service returned an unexpected response.';
            return null;
         }
       } else {
         print('Error from Fal.ai: ${response.statusCode} - ${response.body}');
+        lastError = _describeError(response.statusCode, response.body);
         return null;
       }
     } catch (e) {
       print('Exception calling Fal.ai: $e');
+      lastError = 'Image service connection error: $e';
       return null;
     }
   }
@@ -132,7 +152,8 @@ class FalApiService {
   }) async {
     final modelPath = isFree ? 'fal-ai/flux/schnell' : 'fal-ai/nano-banana-2';
     final url = Uri.parse('https://fal.run/$modelPath');
-    
+
+    lastError = null;
     try {
       print('Sending Text-to-Image Request to: $url');
       print('Prompt: $prompt');
@@ -167,14 +188,17 @@ class FalApiService {
            return generatedImageUrl;
         } else {
            print('Error: API returned 200 but could not parse the URL. Raw: $result');
+           lastError = 'Image service returned an unexpected response.';
            return null;
         }
       } else {
         print('Error from Fal.run: ${response.statusCode} - ${response.body}');
+        lastError = _describeError(response.statusCode, response.body);
         return null;
       }
     } catch (e) {
       print('Exception calling Fal.run: $e');
+      lastError = 'Image service connection error: $e';
       return null;
     }
   }

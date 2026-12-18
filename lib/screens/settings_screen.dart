@@ -4,7 +4,6 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../widgets/custom_bottom_nav_bar.dart';
 import '../widgets/redesign_icons.dart';
 import '../services/subscription_service.dart';
-import 'pricing_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -173,10 +172,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                 )
                               : _buildTierPill(),
                           onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(builder: (context) => const PricingScreen()),
-                            ).then((_) => _fetchSubscriptionInfo());
+                            Navigator.pushNamed(context, '/pricing')
+                                .then((_) => _fetchSubscriptionInfo());
                           },
                         ),
                         _SettingsTileData(
@@ -791,10 +788,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
               else if (!_isLoadingSubscription && _userTier == 'FREE')
                 _SettingsBounceButton(
                   onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => const PricingScreen()),
-                    ).then((_) => _fetchSubscriptionInfo());
+                    Navigator.pushNamed(context, '/pricing')
+                        .then((_) => _fetchSubscriptionInfo());
                   },
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),

@@ -10,7 +10,6 @@ import '../widgets/chat_history_drawer.dart';
 import '../widgets/formatted_message_view.dart';
 import '../widgets/upgrade_prompt_dialog.dart';
 import '../widgets/redesign_icons.dart';
-import 'tools_hub_screen.dart';
 
 class CodeAssistantScreen extends StatefulWidget {
   const CodeAssistantScreen({super.key});
@@ -465,10 +464,7 @@ class _CodeAssistantScreenState extends State<CodeAssistantScreen> {
           // Back Button
           _CodeBounceButton(
             onTap: () {
-              Navigator.pushReplacement(
-                context,
-                MaterialPageRoute(builder: (context) => const ToolsHubScreen()),
-              );
+              Navigator.pushReplacementNamed(context, '/tools');
             },
             child: Container(
               width: 44,

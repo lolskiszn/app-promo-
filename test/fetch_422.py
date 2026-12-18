@@ -9,7 +9,7 @@ data = {
 
 req = urllib.request.Request(url, data=json.dumps(data).encode('utf-8'), method='POST')
 req.add_header('Content-Type', 'application/json')
-req.add_header('Authorization', 'Key 2a647d8e-4767-4e9b-b47b-7524fcc387eb:724ada3684a44ab9e123c2be138de772')
+req.add_header('Authorization', 'Key fal_sk_2fc8295beaea4995acb635c56557c3d0:739f16697e53c0eef363034885c6b41c')
 
 try:
     response = urllib.request.urlopen(req)

@@ -13,8 +13,6 @@ import '../widgets/upgrade_prompt_dialog.dart';
 import '../widgets/chat_history_drawer.dart';
 import '../widgets/formatted_message_view.dart';
 import '../widgets/redesign_icons.dart';
-import 'settings_screen.dart';
-import 'tools_hub_screen.dart';
 
 class MainChatAssistantScreen extends StatefulWidget {
   const MainChatAssistantScreen({super.key});
@@ -880,10 +878,7 @@ class _MainChatAssistantScreenState extends State<MainChatAssistantScreen> {
           // Back Button: glass-pill-top 44x44
           BouncingButton(
             onTap: () {
-              Navigator.pushReplacement(
-                context,
-                MaterialPageRoute(builder: (context) => const ToolsHubScreen()),
-              );
+              Navigator.pushReplacementNamed(context, '/tools');
             },
             child: Container(
               width: 44,
@@ -979,10 +974,7 @@ class _MainChatAssistantScreenState extends State<MainChatAssistantScreen> {
               const SizedBox(width: 8),
               BouncingButton(
                 onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => const SettingsScreen()),
-                  );
+                  Navigator.pushNamed(context, '/profile');
                 },
                 child: Container(
                   width: 36,

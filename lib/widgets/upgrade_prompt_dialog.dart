@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../screens/pricing_screen.dart';
 import 'redesign_icons.dart';
 
 class UpgradePromptDialog extends StatelessWidget {
@@ -238,10 +237,7 @@ class UpgradePromptDialog extends StatelessWidget {
                     child: _DialogBounceButton(
                       onTap: () {
                         Navigator.pop(context);
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (context) => const PricingScreen()),
-                        );
+                        Navigator.pushNamed(context, '/pricing');
                       },
                       child: Container(
                         height: 46,
